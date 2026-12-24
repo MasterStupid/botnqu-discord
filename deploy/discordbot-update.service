@@ -1,0 +1,8 @@
+[Unit]
+Description=Auto-update Discord Super Bot from GitHub
+After=network-online.target
+
+[Service]
+Type=oneshot
+User=ubuntu
+ExecStart=/bin/bash /home/ubuntu/discord-bot/scripts/auto-update.sh

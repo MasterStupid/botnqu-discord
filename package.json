@@ -1,0 +1,16 @@
+{
+  "name": "discord-superbot",
+  "version": "1.0.0",
+  "description": "Discord Super Bot: Full OwO Economy/Hunt/7-Tier Gems/Weapons/Battle/AutoHunt/Pray/WordChain/Counting/AI/VPS + Server Moderation, Welcome, Auto-Role & Ticket System",
+  "main": "bot.js",
+  "scripts": {
+    "start": "node --max-old-space-size=192 bot.js",
+    "test": "node test_smoke.js"
+  },
+  "engines": {
+    "node": ">=18.0.0"
+  },
+  "dependencies": {
+    "discord.js": "^14.18.0"
+  }
+}

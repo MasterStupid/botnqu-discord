@@ -1,0 +1,7 @@
+.env
+data.json
+data.json.bak
+data.json.tmp
+node_modules/
+*.log
+*.tar.gz

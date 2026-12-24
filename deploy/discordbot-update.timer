@@ -1,0 +1,10 @@
+[Unit]
+Description=Check GitHub updates for Discord Super Bot every 2 minutes
+
+[Timer]
+OnBootSec=1min
+OnUnitActiveSec=2min
+Unit=discordbot-update.service
+
+[Install]
+WantedBy=timers.target

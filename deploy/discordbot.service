@@ -1,0 +1,17 @@
+[Unit]
+Description=Discord Super Bot (OwO Game + AI + Server Mod/Welcome/Ticket)
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+User=ubuntu
+WorkingDirectory=/home/ubuntu/discord-bot
+ExecStart=/usr/bin/node --max-old-space-size=192 /home/ubuntu/discord-bot/bot.js
+Restart=always
+RestartSec=5
+MemoryMax=260M
+Environment=NODE_ENV=production
+
+[Install]
+WantedBy=multi-user.target
