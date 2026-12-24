@@ -746,7 +746,7 @@ function startDiscordBot() {
     },
   });
 
-  client.once('ready', async () => {
+  client.once('clientReady', async () => {
     console.log(`✅ Discord Super Bot đã online: ${client.user.tag} (${client.guilds.cache.size} server)`);
     client.user.setActivity(`${DEFAULT_PREFIX}menu | /menu | ${DEFAULT_PREFIX}tat`, { type: ActivityType.Playing });
 
