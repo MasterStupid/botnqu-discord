@@ -397,6 +397,30 @@ async function sendMsg(content, { member = adminMember, channel = chGeneral, isD
   }, testOpts);
   assert.match(embedText(slashOut[0]), /MasterStupid Server/);
 
+  // 9. Watchdog must NOT auto-restart manually stopped services!
+  const { runMonitorCheck, isServicePaused, setServicePaused } = require('./lib/vps_ops');
+  const pauseTmp = path.join(__dirname, '.test-paused.json');
+  process.env.VPS_PAUSE_FILE = pauseTmp;
+  if (fs.existsSync(pauseTmp)) fs.unlinkSync(pauseTmp);
+  assert.match(embedText((await sendMsg('!monitor pause hocvu'))[0]), /tạm dừng Watchdog.*HocVu AI/);
+  assert.strictEqual(isServicePaused('hocvu'), true);
+  const wdAlerts = [];
+  const failCtx = {
+    httpReq: async (_m, url) => (url.includes(':8000') ? { ok: false, status: 502 } : { ok: true, status: 200 }),
+    sendMessage: async (_id, text) => wdAlerts.push(text),
+  };
+  await runMonitorCheck(failCtx, { manual: false });
+  await runMonitorCheck(failCtx, { manual: false });
+  await runMonitorCheck(failCtx, { manual: false });
+  assert.strictEqual(wdAlerts.length, 0, 'paused service must never trigger watchdog alert or auto-restart');
+  const manCheck = await runMonitorCheck(failCtx, { manual: true, notifyChatId: adminMember.id });
+  assert.match(manCheck, /Đang tắt chủ động.*HocVu AI/);
+  assert.match(embedText((await sendMsg('!monitor resume hocvu'))[0]), /bật lại Watchdog.*HocVu AI/);
+  assert.strictEqual(isServicePaused('hocvu'), false);
+  setServicePaused('hocvu', false);
+  if (fs.existsSync(pauseTmp)) fs.unlinkSync(pauseTmp);
+  delete process.env.VPS_PAUSE_FILE;
+
   // Cleanup test artifact
   if (fs.existsSync(DATA_FILE)) fs.unlinkSync(DATA_FILE);
   if (fs.existsSync(DATA_FILE + '.bak')) fs.unlinkSync(DATA_FILE + '.bak');
